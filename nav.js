@@ -84,6 +84,7 @@
         { label: 'Lattice',        href: 'bloombot - Lattice.html' },
         { label: 'Encoder Wheel',  href: 'bloombot - Encoder Wheel.html' },
         { label: 'Gear Generator', href: 'gear-generator.html' },
+        { label: '3 22 B Logo',    href: 'bloombot-logo-tool.html' },
         { label: '3D Model Viewer', href: 'webpage-main/stlM2.html' },
       ],
     },

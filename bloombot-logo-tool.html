@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 22 B, the bloombot logo</title>
+<meta name="description" content="The bloombot logo, 3 22 B: 3 zigzag bands, 22 tips, and a B. Official proportions, December 27, 2026, with a tool for drawing it.">
+<meta name="date" content="2026-12-27">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mask:#1d4a33; --mask-deep:#163a28; --silk:#f5f6f2; --copper:#d9b04a; --crimson:#990000;
+  --paper:#ffffff; --ink:#15241c; --quiet:#56655c; --rule:#cfd8d2; --field:#eef3f0;
+  --nav:0px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Space Grotesk","Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+
+.stage{position:sticky;top:0;z-index:2;background:var(--mask);display:grid;grid-template-columns:minmax(0,1fr) 78px;height:min(47vh,430px);min-height:270px}
+#main{width:100%;height:100%;display:block;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.thumbs{background:var(--mask-deep);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:6px 4px;color:var(--silk);font-size:11px;line-height:1.2;text-align:center}
+.thumbs figure{margin:0}
+.thumbs svg{display:block;margin:0 auto 3px}
+.t-big{width:62px;height:62px}
+.t-real{width:46px;height:46px}
+@media (max-width:859px){.wide{display:none}}
+@media (min-width:860px){.slim{display:none}}
+
+.tri{cursor:grab}
+.tri:active{cursor:grabbing}
+.dim{stroke:var(--copper);stroke-width:.55;fill:none}
+.ext{stroke:var(--copper);stroke-width:.35;stroke-dasharray:1.4 1.4;opacity:.75}
+.dt{paint-order:stroke;stroke:var(--mask);stroke-width:2.2;stroke-linejoin:round;fill:var(--copper);font-size:5px;font-weight:600;text-anchor:middle}
+.loose{stroke:var(--copper);stroke-width:.8;stroke-dasharray:2.4 1.6}
+.knob{fill:var(--copper);stroke:var(--mask-deep);stroke-width:.9;pointer-events:none}
+.hit{fill:transparent;cursor:pointer}
+
+.panel{max-width:620px;margin:0 auto;padding:0 16px 40px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -16px 6px;border-bottom:1px solid var(--rule)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 2px 9px;font-weight:600;font-size:15px;color:var(--quiet);min-height:46px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--crimson)}
+.both{display:flex;gap:9px;align-items:center;padding:8px 0 2px;font-size:15px}
+.both input{width:20px;height:20px;accent-color:var(--crimson);margin:0}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:8px 0 4px}
+.row label{font-weight:600;font-size:15px}
+.row small{display:block;font-weight:400;color:var(--quiet);font-size:13px;line-height:1.3}
+.num{display:grid;grid-template-columns:40px 62px 40px}
+.num button{border:0;background:var(--field);height:40px;font-size:20px;line-height:1}
+.num button:first-child{border-radius:6px 0 0 6px}
+.num button:last-child{border-radius:0 6px 6px 0}
+.num button:active{background:var(--rule)}
+.num input{width:100%;height:40px;border:0;background:var(--field);text-align:center;font-weight:600;border-radius:0;-moz-appearance:textfield;appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.row input[type=range]{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--crimson);touch-action:pan-y}
+
+h2{font-size:18px;margin:26px 0 6px}
+.info{padding:18px 16px 16px;max-width:620px;margin:0 auto}
+.info h1{font-size:42px;line-height:1;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.info p{margin:0 0 8px;max-width:62ch}
+.info p:last-child{margin:0}
+a{color:var(--crimson)}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;font-weight:400;padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{padding-right:14px;white-space:nowrap}
+td{font-weight:600}
+#out{width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--field);padding:11px 12px;resize:none;font-size:16px;line-height:1.5;display:block;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{border:1px solid var(--ink);background:var(--paper);border-radius:6px;padding:9px 14px;font-weight:600;min-height:44px}
+.acts .go{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.acts button:disabled{opacity:.4;cursor:default}
+#check{margin:0;padding:0;list-style:none}
+#check li{padding:7px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px}
+#check b{white-space:nowrap}
+#check .bad{color:var(--crimson);font-weight:600}
+.hint{color:var(--quiet);font-size:14px;margin:6px 0 0}
+
+@media (max-width:859px){html body nav#main-nav{position:static}}
+@media (min-width:860px){
+  body{display:grid;grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:auto auto 1fr;grid-template-areas:"nav nav" "stage info" "stage panel";min-height:100vh}
+  #main-nav{grid-area:nav}
+  .info{grid-area:info;margin:0;padding:22px 24px 12px;max-width:none}
+  .stage{grid-area:stage;align-self:start;top:var(--nav);height:calc(100vh - var(--nav));max-height:none;grid-template-columns:minmax(0,1fr) 150px}
+  .panel{grid-area:panel;margin:0;padding:0 24px 40px;max-width:none}
+  .tabs{margin:0 -24px 6px}
+  .thumbs{font-size:13px}.t-big{width:118px;height:118px}
+}
+</style>
+</head>
+<body>
+<nav id="main-nav" data-active="prototyping"></nav>
+<script src="nav.js"></script>
+<script>if(document.querySelector("#main-nav a"))document.documentElement.style.setProperty("--nav","56px")</script>
+
+<header class="info">
+  <h1>3 22 B</h1>
+  <p>This is the bloombot logo. The name lists its parts: 3 zigzag bands, 22 tips on each band, and a B with two triangle holes. The bands are the bloombot <a href="https://bloombot.com/bloombot%20-%20Lightning.html">lightning</a> zigzag, bent into a ring.</p>
+  <p>The official proportions were set on <time datetime="2026-12-27">December 27, 2026</time>. This page opens with them. You can change the parts here to try other versions.</p>
+</header>
+
+<div class="stage">
+  <svg id="main" viewBox="-30 -17 134 134" role="img" aria-label="Close-up of the B. Drag a triangle to move it."></svg>
+  <div class="thumbs">
+    <figure><svg class="t-big" id="tBoard" viewBox="-103 -103 206 206"></svg>on a circuit board<span class="slim">, about 10 mm</span></figure>
+    <figure><svg class="t-big" id="tTex" viewBox="-103 -103 206 206"></svg>in color</figure>
+    <figure class="wide"><svg class="t-real" id="tReal" viewBox="-103 -103 206 206"></svg>about 10 mm wide</figure>
+  </div>
+</div>
+
+<main class="panel">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="rows"></div>
+
+  <h2>Settings</h2>
+  <textarea id="out" readonly rows="5" aria-label="Settings as text"></textarea>
+  <div class="acts">
+    <button class="go" id="copy">Copy settings</button>
+    <button id="undo">Undo</button>
+    <button id="reset">Reset to official</button>
+    <button id="save">Save SVG</button>
+  </div>
+  <p class="hint">The B is 100 tall, so every number is a percent of its height. Copy the settings to share or keep a version.</p>
+
+  <h2>Will it print?</h2>
+  <ul id="check"></ul>
+  <p class="hint">Sizes are for a 10 mm logo in white ink on a circuit board. Lines and gaps thinner than about 0.15 mm may not print cleanly. The board version uses slightly thinner bands so that the gaps between them print.</p>
+
+  <h2>Official proportions</h2>
+  <p class="hint" style="margin:0 0 6px">3 22 B, December 27, 2026</p>
+  <table id="spec"></table>
+</main>
+
+<script>
+"use strict";
+const START={u:{x:29.5,y:28,w:15,h:14.5,tip:0,rot:0},l:{x:29.5,y:70,w:18.5,h:18.5,tip:0,rot:0},b:{uw:71,lw:79,waist:48,size:100},r:{tips:22,top:false}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=clone(START), tab="u", both=false, hist=[];
+try{const s=JSON.parse(localStorage.getItem("bloombot-logo"));if(s&&s.u&&s.l&&s.b&&s.r)S=s}catch(e){}
+
+const OFFICIAL="December 27, 2026", isOfficial=()=>JSON.stringify(S)===JSON.stringify(START);
+/* ---------- geometry, the same rules as the board's logo script ---------- */
+const TRI=[["x","Left","from the B's left edge",0,80],["y","Down","from the B's top to the triangle's middle",0,100],["w","Width","",4,80],["h","Height","",4,80],["tip","Move the point","up is negative, down is positive",-30,30],["rot","Rotate","degrees",-180,180]];
+const FIELDS={u:TRI,l:TRI,
+ b:[["uw","Upper curve width","",50,100],["lw","Lower curve width","",50,100],["waist","Waist","distance down from the top",36,60],["size","B size in the ring","percent",60,110]],
+ r:[["tips","Number of tips","",12,36]]};
+const NAMES={u:"Upper triangle",l:"Lower triangle",b:"Letter B",r:"Ring"};
+
+function bowl(x1,y0,y1){const r=(y1-y0)/2,c=(y0+y1)/2;return{r,c,y0,y1,at:y=>y<y0-1e-9||y>y1+1e-9?-1:x1-r+Math.sqrt(Math.max(0,r*r-(y-c)*(y-c)))}}
+function outline(){
+  const U=bowl(S.b.uw,0,S.b.waist+3),L=bowl(S.b.lw,S.b.waist-3,100),R=y=>Math.max(U.at(y),L.at(y),0),ys=[];
+  for(const q of[U,L])for(let i=0;i<=96;i++)ys.push(q.c-q.r*Math.cos(Math.PI*i/96));
+  let a=L.y0,b=U.y1;for(let i=0;i<50;i++){const m=(a+b)/2;U.at(m)>L.at(m)?a=m:b=m}ys.push(a);
+  ys.sort((p,q)=>p-q);
+  const P=[[0,0]];for(const y of ys)P.push([R(y),y]);P.push([0,100]);
+  return{P,R};
+}
+function centroidX(P){let A=0,X=0;for(let i=0;i<P.length;i++){const[p,q]=[P[i],P[(i+1)%P.length]],c=p[0]*q[1]-q[0]*p[1];A+=c;X+=(p[0]+q[0])*c}return X/(3*A)}
+const spin=(p,c,d)=>{const a=d*Math.PI/180,x=p[0]-c[0],y=p[1]-c[1];return[c[0]+x*Math.cos(a)-y*Math.sin(a),c[1]+x*Math.sin(a)+y*Math.cos(a)]};
+const mid=t=>[t.x+t.w/2,t.y];
+const tri=t=>[[t.x,t.y-t.h/2],[t.x,t.y+t.h/2],[t.x+t.w,t.y+t.tip]].map(p=>spin(p,mid(t),t.rot));
+function ring(stroke){
+  const T=S.r.tips,A=.28,a=Math.PI/T,r0=2*T*.30/(2*Math.PI)-(.4*2+A)/2;
+  const bands=[r0-.055,r0+.4,r0+.8].map(r=>{
+    const mt=stroke/2/Math.sin(Math.atan2(r*Math.sin(a),r+A-r*Math.cos(a))),mv=stroke/2/Math.sin(Math.atan2((r+A)*Math.sin(a),(r+A)*Math.cos(a)-r));
+    return{oT:r+A+mt,oV:r+mv,iT:r+A-mt,iV:r-mv}});
+  const k=100/bands[2].oT;for(const b of bands)for(const q in b)b[q]*=k;
+  const zig=(v,t)=>Array.from({length:2*T},(_,i)=>{const w=(i+(S.r.top?1:0))*a,q=i%2?t:v;return[q*Math.sin(w),-q*Math.cos(w)]});
+  return{bands,k,line:stroke*k,rings:bands.map(b=>[zig(b.oV,b.oT),zig(b.iV,b.iT)]),rin:Math.min(bands[0].iV,bands[0].iT)};
+}
+function place(O,rin){const xs=O.P.map(p=>p[0]),cx=.5*(Math.min(...xs)+Math.max(...xs))/2+.5*centroidX(O.P);
+  const m=Math.max(...O.P.map(p=>Math.hypot(p[0]-cx,p[1]-50)));return{cx,f:rin*.9*S.b.size/100/m}}
+const d=P=>"M"+P.map(p=>p[0].toFixed(3)+" "+p[1].toFixed(3)).join("L")+"Z";
+function segd(a,b,c,e){ // distance between two segments
+  const pd=(p,a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],L=x*x+y*y,t=L?Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/L)):0;return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*y)};
+  const s=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+  if(s(a,b,c)*s(a,b,e)<0&&s(c,e,a)*s(c,e,b)<0)return 0;
+  return Math.min(pd(a,c,e),pd(b,c,e),pd(c,a,b),pd(e,a,b))}
+function polyd(P,Q){let m=1e9;for(let i=0;i<P.length;i++)for(let j=0;j<Q.length;j++)m=Math.min(m,segd(P[i],P[(i+1)%P.length],Q[j],Q[(j+1)%Q.length]));return m}
+const inside=(p,O)=>p[1]>=0&&p[1]<=100&&p[0]>=0&&p[0]<=O.R(p[1]);
+const inTri=(p,T)=>{const s=T.map((a,i)=>{const b=T[(i+1)%3];return(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])});return s.every(v=>v>=0)||s.every(v=>v<=0)};
+
+/* ---------- drawing ---------- */
+const $=q=>document.getElementById(q), main=$("main");
+function logoSVG(stroke,c,O,Tu,Tl){const g=ring(stroke),q=place(O,g.rin),m=P=>P.map(p=>[(p[0]-q.cx)*q.f,(p[1]-50)*q.f]);
+  return g.rings.map((r,i)=>`<path fill-rule="evenodd" fill="${c[i]}" d="${d(r[0])}${d(r[1])}"/>`).join("")+`<path fill-rule="evenodd" fill="${c[3]}" d="${d(m(O.P))}${d(m(Tu))}${d(m(Tl))}"/>`}
+const BOARD=["#f5f6f2","#d9b04a","#f5f6f2","#f5f6f2"], TEX=["#990000","#EBCB8B","#5A0000","#1F1F1F"];
+const f1=v=>String(Math.round(v*10)/10);
+function dims(){
+  if(tab!=="u"&&tab!=="l")return"";
+  const t=S[tab],up=tab==="u",y=up?-6:106,ty=up?-8.2:112.4,tick=(x,y)=>`<path class="dim" d="M${x} ${y-1.8}V${y+1.8}"/>`,tk=(x,y)=>`<path class="dim" d="M${x-1.8} ${y}H${x+1.8}"/>`;
+  const x2=t.x+t.w,a=t.y-t.h/2,b=t.y+t.h/2,ya=up?a:b;
+  return `<path class="ext" d="M${t.x} ${y}V${ya}M${x2} ${y}V${t.y+t.tip}M-7 ${t.y}H${t.x}M-17 ${a}H${t.x}M-17 ${b}H${t.x}"/>
+  <path class="dim" d="M0 ${y}H${x2}M-7 0V${t.y}M-17 ${a}V${b}"/>${tick(0,y)}${tick(t.x,y)}${tick(x2,y)}${tk(-7,0)}${tk(-7,t.y)}${tk(-17,a)}${tk(-17,b)}
+  <text class="dt" x="${Math.min(t.x/2,t.x-7)}" y="${ty}">left ${f1(t.x)}</text><text class="dt" x="${Math.max(t.x+t.w/2,t.x+9)}" y="${ty}">width ${f1(t.w)}</text>
+  <text class="dt" transform="translate(-9 ${t.y/2}) rotate(-90)">down ${f1(t.y)}</text><text class="dt" transform="translate(-19 ${t.y}) rotate(-90)">height ${f1(t.h)}</text>`}
+function draw(){
+  const O=outline(),Tu=tri(S.u),Tl=tri(S.l),g=ring(.192),q=place(O,g.rin);
+  const rr=g.rings.map((r,i)=>`<path fill-rule="evenodd" fill="${BOARD[i]}" d="${d(r[0])}${d(r[1])}"/>`).join("");
+  const T=tab==="l"?S.l:S.u,on=tab==="u"||tab==="l";
+  const kt=spin([T.x+T.w,T.y+T.tip],mid(T),T.rot),kh=spin([T.x,tab==="l"?T.y+T.h/2:T.y-T.h/2],mid(T),T.rot);
+  const w=103/q.f;main.setAttribute("viewBox",tab==="r"?`${q.cx-w} ${50-w} ${2*w} ${2*w}`:"-30 -17 134 134");
+  main.innerHTML=`<g opacity="${tab==="r"?1:.28}" transform="translate(${q.cx} 50) scale(${1/q.f})">${rr}</g>
+  <path fill="#f5f6f2" d="${d(O.P)}"/>
+  <path class="tri${Tu.every(p=>inside(p,O))?"":" loose"}" data-t="u" fill="#1d4a33" d="${d(Tu)}"/><path class="tri${Tl.every(p=>inside(p,O))?"":" loose"}" data-t="l" fill="#1d4a33" d="${d(Tl)}"/>
+  ${dims()}${on?`<circle class="knob" cx="${kt[0]}" cy="${kt[1]}" r="2.3"/><circle class="knob" cx="${kh[0]}" cy="${kh[1]}" r="2.3"/>
+  <circle class="hit" data-k="w" cx="${kt[0]}" cy="${kt[1]}" r="7"/><circle class="hit" data-k="h" cx="${kh[0]}" cy="${kh[1]}" r="7"/>`:""}`;
+  const small=logoSVG(.192,BOARD,O,Tu,Tl);$("tBoard").innerHTML=small;$("tReal").innerHTML=small;
+  $("tTex").innerHTML=`<circle r="103" fill="#FDF8E8"/>`+logoSVG(.211,TEX,O,Tu,Tl);
+  // settings text
+  const line=(n,t)=>`${n}: left ${f1(t.x)}, down ${f1(t.y)}, width ${f1(t.w)}, height ${f1(t.h)}`+(t.tip?`, point ${f1(t.tip)}`:"")+(t.rot?`, rotate ${f1(t.rot)}`:"");
+  const txt=[isOfficial()?`3 22 B, official proportions, ${OFFICIAL}`:"A variation on 3 22 B (not the official proportions)",line("Upper triangle",S.u),line("Lower triangle",S.l),`B: upper curve ${f1(S.b.uw)}, lower curve ${f1(S.b.lw)}, waist ${f1(S.b.waist)}, size ${f1(S.b.size)}`,`Ring: ${S.r.tips} tips, ${S.r.top?"tip":"notch"} at the top`].join("\n");
+  $("out").value=txt;$("out").style.height="auto";$("out").style.height=$("out").scrollHeight+2+"px";
+  // print check, 10 mm logo
+  const mm=v=>v*q.f*.05,m2=v=>(Math.round(v*100)/100).toFixed(2)+" mm",out=[];
+  const okU=Tu.every(p=>inside(p,O)),okL=Tl.every(p=>inside(p,O)),hit=polyd(Tu,Tl)===0||inTri(Tu[0],Tl)||inTri(Tl[0],Tu);
+  out.push(["Triangle heights",mm(S.u.h).toFixed(1)+" and "+mm(S.l.h).toFixed(1)+" mm",0]);
+  if(!okU)out.push(["The upper triangle runs past the edge of the B","move or shrink it",1]);
+  if(!okL)out.push(["The lower triangle runs past the edge of the B","move or shrink it",1]);
+  if(hit)out.push(["The triangles overlap","move them apart",1]);
+  if(okU&&okL&&!hit){const w=mm(Math.min(polyd(Tu,O.P),polyd(Tl,O.P),polyd(Tu,Tl)));out.push(["Thinnest white part of the B",m2(w)+(w<.15?", too thin":""),w<.15])}
+  const seg=(r)=>r.slice(0,8);let gap=1e9;for(let i=0;i<2;i++){const A=seg(g.rings[i][0]),B=g.rings[i+1][1].slice(0,8);for(let a=1;a<6;a++)for(let b=1;b<6;b++)gap=Math.min(gap,segd(A[a],A[a+1],B[b],B[b+1]))}
+  gap*=.05;out.push(["Gap between ring bands",m2(gap)+(gap<.15?", too thin":""),gap<.15]);
+  const inner=g.rings[0][1],BP=O.P.map(p=>[(p[0]-q.cx)*q.f,(p[1]-50)*q.f]);const br=polyd(BP,inner)*.05;out.push(["Gap from the B to the ring",m2(br)+(br<.15?", too thin":""),br<.15]);
+  $("check").innerHTML=out.map(o=>`<li class="${o[2]?"bad":""}"><span>${o[0]}</span><b>${o[1]}</b></li>`).join("");
+  $("undo").disabled=!hist.length;$("reset").disabled=isOfficial();
+  try{localStorage.setItem("bloombot-logo",JSON.stringify(S))}catch(e){}
+}
+
+/* ---------- controls ---------- */
+const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+function remember(){const s=JSON.stringify(S);if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>100)hist.shift()}}
+function set(key,v){
+  const F=FIELDS[tab].find(f=>f[0]===key),old=S[tab][key];v=lim(tab==="r"?Math.round(v):Math.round(v*2)/2,F[3],F[4]);if(!isFinite(v)||v===old)return;
+  S[tab][key]=v;if(both&&(tab==="u"||tab==="l")){const o=S[tab==="u"?"l":"u"];o[key]=lim(o[key]+v-old,F[3],F[4])}
+}
+function sync(){document.querySelectorAll("#rows [data-f]").forEach(i=>{if(i!==document.activeElement||i.type==="range")i.value=S[tab][i.dataset.f]})}
+function build(){
+  $("tabs").innerHTML=Object.keys(NAMES).map(k=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${{u:"Upper",l:"Lower",b:"Letter B",r:"Ring"}[k]}</button>`).join("");
+  $("rows").innerHTML=(tab==="u"||tab==="l"?`<label class="both"><input type="checkbox" id="both" ${both?"checked":""}>Change both triangles together</label>`:"")+
+  FIELDS[tab].map(([k,n,s,a,b])=>`<div class="row"><label for="n-${k}">${n}${s?`<small>${s}</small>`:""}</label><div class="num"><button data-n="${k}" data-d="-1" aria-label="${n} down">\u2212</button><input id="n-${k}" data-f="${k}" type="number" inputmode="decimal" step="${tab==="r"?1:.5}" min="${a}" max="${b}" value="${S[tab][k]}"><button data-n="${k}" data-d="1" aria-label="${n} up">+</button></div><input type="range" data-f="${k}" min="${a}" max="${b}" step="${tab==="r"?1:.5}" value="${S[tab][k]}" aria-label="${n}"></div>`).join("")+
+  (tab==="r"?`<label class="both"><input type="checkbox" id="top" ${S.r.top?"checked":""}>Put a tip at the top</label>`:"");
+  draw();
+}
+$("tabs").onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;build()}};
+const rows=$("rows");
+rows.addEventListener("pointerdown",e=>{if(e.target.type==="range")remember()});
+rows.addEventListener("keydown",e=>{if(e.target.type==="range")remember()});
+rows.addEventListener("focusin",e=>{if(e.target.type==="number")remember()});
+rows.addEventListener("input",e=>{const i=e.target;if(i.id==="both"){both=i.checked;return}if(i.id==="top"){remember();S.r.top=i.checked;draw();return}
+  if(i.dataset.f&&i.value!==""){set(i.dataset.f,+i.value);sync();draw()}});
+rows.addEventListener("change",()=>{document.querySelectorAll("#rows [type=number]").forEach(i=>i.value=S[tab][i.dataset.f])});
+rows.addEventListener("click",e=>{const k=e.target.dataset.n;if(!k)return;remember();set(k,S[tab][k]+e.target.dataset.d*(tab==="r"?1:.5));sync();draw()});
+
+/* drag on the drawing */
+let drag=null;
+const pt=e=>{const p=main.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(main.getScreenCTM().inverse());return[q.x,q.y]};
+main.addEventListener("pointerdown",e=>{const k=e.target.dataset.k,t=e.target.dataset.t;if(!k&&!t)return;e.preventDefault();
+  if(t&&t!==tab){tab=t;build()}remember();drag={k,p:pt(e),s:clone(S[tab]),c:mid(S[tab])};try{main.setPointerCapture(e.pointerId)}catch(_){}});
+main.addEventListener("pointermove",e=>{if(!drag)return;const p=pt(e),s=drag.s;
+  if(!drag.k){set("x",s.x+p[0]-drag.p[0]);set("y",s.y+p[1]-drag.p[1])}
+  else{const a=spin(p,drag.c,-s.rot),b=spin(drag.p,drag.c,-s.rot);if(drag.k==="w")set("w",s.w+a[0]-b[0]);else set("h",s.h+(tab==="l"?2:-2)*(a[1]-b[1]))}
+  sync();draw()});
+for(const n of["pointerup","pointercancel"])main.addEventListener(n,()=>drag=null);
+
+const say=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,1600)};
+$("copy").onclick=async e=>{const b=e.currentTarget,o=$("out");let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(_){o.focus();o.select();o.setSelectionRange(0,9999);try{ok=document.execCommand("copy")}catch(_){}}say(b,ok?"Copied":"Select the text and copy it")};
+$("undo").onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());build()}};
+$("reset").onclick=()=>{remember();S=clone(START);build()};
+$("save").onclick=e=>{const O=outline(),s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-108 -108 216 216"><title>${isOfficial()?"3 22 B, the bloombot logo":"Variation on 3 22 B, the bloombot logo"}</title><desc>${isOfficial()?"Official proportions, "+OFFICIAL:"Not the official proportions"}</desc>${logoSVG(.211,TEX,O,tri(S.u),tri(S.l))}</svg>`,a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"}));a.download=isOfficial()?"3-22-B_2026-12-27.svg":"3-22-B_variation.svg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say(e.currentTarget,"Saved")};
+/* the official table is computed from the same numbers the page starts with */
+(()=>{const keep=S;S=clone(START);const g=ring(.211),O=outline(),q=place(O,g.rin),t=o=>`left ${f1(o.x)}, down ${f1(o.y)}, width ${f1(o.w)}, height ${f1(o.h)}`;
+  $("spec").innerHTML=[["B",`100 tall, upper curve ${S.b.uw} wide, lower curve ${S.b.lw} wide, waist ${S.b.waist} down`],["Upper triangle",t(S.u)],["Lower triangle",t(S.l)],["Ring",`3 bands, ${S.r.tips} tips each, notch at the top`],["B in the ring",`B height is ${f1(100*q.f/2)}% of the ring's width`],["Band thickness",`${f1(g.line/2)}% of the ring's width`]].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("");S=keep})();
+build();
+</script>
+</body>
+</html>
